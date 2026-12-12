@@ -9,7 +9,7 @@
       <div class="search-results" id="home-search-results" data-search-results aria-live="polite" hidden></div>
     </div>
     <div class="home-stats">
-      <div class="home-stat"><strong>11</strong><span>{{ T "home-models" }}</span></div>
+      <div class="home-stat"><strong>{{ len .Site.Data.ehga.models }}</strong><span>{{ T "home-models" }}</span></div>
       <div class="home-stat"><strong>1000+</strong><span>{{ T "home-data-points" }}</span></div>
       <div class="home-stat"><strong>{{ len .Site.Languages }}</strong><span>{{ T "home-languages" }}</span></div>
     </div>

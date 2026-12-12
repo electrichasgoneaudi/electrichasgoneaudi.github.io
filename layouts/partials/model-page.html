@@ -1,6 +1,9 @@
 {{ $slug := path.Base (strings.TrimSuffix "/" .File.Dir) }}
 {{ $matches := where .Site.Data.ehga.models "slug" $slug }}
 {{ $meta := index $matches 0 }}
+{{ if and (eq $meta.status "coming") (not $meta.image) (not $meta.range) (not $meta.battery) (not $meta.charging) }}
+{{ partial "content-page.html" . }}
+{{ else }}
 <section class="model-hero">
   <img class="model-hero__image" src="{{ $meta.image }}" alt="{{ .Title }}">
   <div class="container model-hero__content">
@@ -22,6 +25,7 @@
     <div class="content-prose prose" style="padding-top:64px">{{ .Content }}</div>
   </div>
 </div>
+{{ end }}
 {{ partial "model-section-grid.html" (dict "page" . "fallback" $meta.image) }}
 {{ partial "range-calculator.html" (dict "page" . "model" $meta) }}
 {{ partial "model-gallery.html" (dict "slug" $slug "page" .) }}
