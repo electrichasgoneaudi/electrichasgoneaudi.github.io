@@ -5,7 +5,7 @@ description:
 weight: 30
 ---
 
-## 03.12.00/C
+## KD2** - 03.12.00/C
 
 - This is not an OTA update;
 - Applies only to MY25 vehicles with software version 03.11.xx or lower
