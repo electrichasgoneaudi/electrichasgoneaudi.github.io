@@ -97,6 +97,9 @@
   cycle: ""
   battery: "TBA"
   charging: "TBA"
+- slug: q7-e-tron
+  title: Audi Q7 e-tron
+  status: coming
 - slug: a2-e-tron
   title: Audi A2 e-tron
   evkx_id: 01a07c98-4f00-7d2c-ad01-c5b15a8dfbe3

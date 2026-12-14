@@ -2,9 +2,11 @@
 {{ $page := .site.GetPage (printf "/models/%s/" $model.slug) }}
 {{ with $page }}
 <article class="card card--interactive model-card" data-model-card data-status="{{ $model.status }}" data-market="{{ $model.market }}">
+  {{ if $model.image }}
   <a href="{{ .RelPermalink }}" aria-label="{{ $model.title }}">
     <img class="card__media" src="{{ $model.image }}" alt="{{ $model.title }}" loading="lazy">
   </a>
+  {{ end }}
   <div class="card__body">
     <div class="model-card__title-row">
       <h3 class="card__title"><a href="{{ .RelPermalink }}">{{ $model.title }}</a></h3>
@@ -13,11 +15,15 @@
       {{ if eq $model.status "coming" }}<span class="status-badge status-badge--coming">{{ T "ui-coming" }}</span>{{ end }}
       {{ if eq $model.status "ended" }}<span class="status-badge status-badge--ended">{{ T "ui-discontinued" }}</span>{{ end }}
     </div>
+    {{ if or $model.range $model.battery $model.charging }}
     <div class="model-card__meta">
       <div class="model-card__metric"><span>{{ with $model.cycle }}{{ . }} {{ end }}{{ T "ui-range" }}</span><strong>{{ $model.range }}</strong></div>
       <div class="model-card__metric"><span>{{ T "ui-battery" }}</span><strong>{{ $model.battery }}</strong></div>
       <div class="model-card__metric"><span>{{ T "ui-charging" }}</span><strong>{{ $model.charging }}</strong></div>
     </div>
+    {{ else }}
+    <p class="editorial-card__description">{{ .Description }}</p>
+    {{ end }}
   </div>
 </article>
 {{ end }}
